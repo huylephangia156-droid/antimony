@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antimony (Sb) - Nguyên tố Hóa học số 51</title>
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #e67e22;
+            --danger: #c0392b;
+            --bg-light: #f0f4f8;
+            --text-dark: #2c3e50;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #162436;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.4rem;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 2rem;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .element-box {
+            border: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 1.2rem;
+            text-align: center;
+            background: linear-gradient(to bottom right, #ffffff, #e6ecf5);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .element-box .number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: left;
+            color: var(--primary);
+        }
+
+        .element-box .symbol {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1.1;
+            margin: 0.5rem 0;
+        }
+
+        .element-box .name {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .element-box .weight {
+            font-size: 1rem;
+            color: #555;
+            margin-top: 0.3rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid #eaeff5;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Atom Model Section */
+        .atom-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        canvas {
+            background: radial-gradient(circle, #1b2838 0%, #0d141c 100%);
+            border-radius: 12px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+            max-width: 100%;
+        }
+
+        .atom-controls {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+        }
+
+        .shell-info {
+            font-size: 0.95rem;
+            color: #444;
+            background: #f8fafc;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            width: 40%;
+            color: var(--secondary);
+        }
+
+        /* Applications Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .app-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .app-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background-color: #fdf2f2;
+            border-left: 5px solid var(--danger);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .warning-box h3 {
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Quiz */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.8rem 1rem;
+            margin: 0.5rem 0;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: #e2e8f0;
+        }
+
+        #quiz-result {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #162436;
+            color: #cbd5e1;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 650px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .element-box {
+                max-width: 220px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Khám Phá Nguyên Tố Antimony (Sb)</h1>
+        <p>Á kim màu trắng bạc giòn, nổi tiếng từ thời cổ đại với nhiều ứng dụng trong vật liệu chống cháy và bán dẫn</p>
+    </header>
+
+    <nav>
+        <a href="#tong-quan">Tổng quan</a>
+        <a href="#mo-hinh">Mô hình nguyên tử</a>
+        <a href="#tinh-chat">Tính chất</a>
+        <a href="#ung-dung">Ứng dụng</a>
+        <a href="#an-toan">Độc tính & An toàn</a>
+        <a href="#trac-nghiem">Kiểm tra nhanh</a>
+    </nav>
+
+    <div class="container">
+        <div id="tong-quan" class="intro-grid">
+            <div class="element-box">
+                <div class="number">51</div>
+                <div class="symbol">Sb</div>
+                <div class="name">Antimony</div>
+                <div class="weight">121.76 u</div>
+            </div>
+            <div>
+                <h2>Giới thiệu chung</h2>
+                <p><strong>Antimony</strong> (còn gọi là <em>Stibium</em> trong tiếng Latinh, nguồn gốc của ký hiệu <strong>Sb</strong>) là một nguyên tố hóa học có số nguyên tử <strong>51</strong>. Đây là một á kim (metalloid) có ánh kim màu trắng bạc, giòn và dẫn nhiệt, dẫn điện kém.</p>
+                <br>
+                <p>Hợp chất của antimony (đặc biệt là khoáng vật stibnite - Sb<sub>2</sub>S<sub>3</sub>) đã được con người biết đến và sử dụng từ thời Ai Cập cổ đại làm mỹ phẩm kẻ mắt (kohl) và thuốc nhuộm.</p>
+            </div>
+        </div>
+
+        <section id="mo-hinh">
+            <h2>Mô hình Nguyên tử Bohr Động (51 Electron)</h2>
+            <div class="atom-wrapper">
+                <canvas id="atomCanvas" width="440" height="440"></canvas>
+                <div class="shell-info">
+                    <strong>Phân bố lớp vỏ:</strong> K: 2 | L: 8 | M: 18 | N: 18 | O: 5 (5 electron hóa trị)
+                </div>
+                <div class="atom-controls">
+                    <button class="btn" onclick="togglePause()">Tạm dừng / Tiếp tục</button>
+                    <button class="btn" onclick="changeSpeed(0.5)">Chậm (0.5x)</button>
+                    <button class="btn" onclick="changeSpeed(1)">Bình thường (1x)</button>
+                    <button class="btn" onclick="changeSpeed(2.5)">Nhanh (2.5x)</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="tinh-chat">
+            <h2>Tính chất Vật lý & Hóa học</h2>
+            <table>
+                <tr>
+                    <th>Phân loại</th>
+                    <td>Á kim (Nhóm 15 - Nhóm Nitơ, Chu kỳ 5)</td>
+                </tr>
+                <tr>
+                    <th>Cấu hình electron</th>
+                    <td>[Kr] 4d<sup>10</sup> 5s<sup>2</sup> 5p<sup>3</sup></td>
+                </tr>
+                <tr>
+                    <th>Trạng thái vật chất</th>
+                    <td>Chất rắn (ở nhiệt độ phòng)</td>
+                </tr>
+                <tr>
+                    <th>Khối lượng riêng</th>
+                    <td>6,697 g/cm³</td>
+                </tr>
+                <tr>
+                    <th>Điểm nóng chảy</th>
+                    <td>630,63 °C (1.167,13 °F)</td>
+                </tr>
+                <tr>
+                    <th>Điểm sôi</th>
+                    <td>1.635 °C (2.975 °F)</td>
+                </tr>
+                <tr>
+                    <th>Đặc tính đặc biệt</th>
+                    <td>Giãn nở thể tích khi đông đặc (tương tự nước và bismuth)</td>
+                </tr>
+                <tr>
+                    <th>Số oxi hóa phổ biến</th>
+                    <td>-3, +3, +5</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="ung-dung">
+            <h2>Ứng dụng thực tiễn</h2>
+            <div class="app-grid">
+                <div class="app-card">
+                    <h3>🔥 Chất chống cháy</h3>
+                    <p>Antimony trioxide (Sb<sub>2</sub>O<sub>3</sub>) được dùng rộng rãi để tạo vật liệu chống cháy cho nhựa, vải dệt, vỏ thiết bị điện tử và đồ nội thất.</p>
+                </div>
+                <div class="app-card">
+                    <h3>🔋 Hợp kim & Ắc quy</h3>
+                    <p>Pha với chì giúp tăng độ cứng và độ bền cơ học cho bản cực ắc quy axit-chì, đạn dược và ổ trục máy móc.</p>
+                </div>
+                <div class="app-card">
+                    <h3>💻 Công nghiệp bán dẫn</h3>
+                    <p>Antimony siêu tinh khiết dùng làm chất pha tạp (dopant) cho các linh kiện bán dẫn loại n như điốt và cảm biến hồng ngoại (InSb).</p>
+                </div>
+                <div class="app-card">
+                    <h3>🏺 Thủy tinh & Gốm sứ</h3>
+                    <p>Dùng làm chất khử bọt khí trong sản xuất thủy tinh quang học và tạo men mờ cho gốm sứ.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="an-toan">
+            <h2>Lưu ý về Độc tính & Môi trường</h2>
+            <div class="warning-box">
+                <h3>⚠️ Cảnh báo sức khỏe</h3>
+                <p>Antimony và nhiều hợp chất của nó có <strong>độc tính tương tự như arsenic (thạch tín)</strong>. Hít phải bụi hoặc hơi antimony trong thời gian dài có thể gây kích ứng đường hô hấp, viêm phổi, tổn thương tim mạch và rối loạn tiêu hóa.</p>
+                <p style="margin-top: 0.8rem;">Hợp chất khí <strong>Stibine (SbH<sub>3</sub>)</strong> cực kỳ độc, có thể gây phá hủy hồng cầu và suy thận cấp tính nếu tiếp xúc ở nồng độ cao.</p>
+            </div>
+        </section>
+
+        <section id="trac-nghiem">
+            <h2>Câu hỏi kiểm tra nhanh</h2>
+            <p style="margin-bottom: 1rem;"><strong>Câu hỏi:</strong> Ký hiệu hóa học "Sb" của Antimony bắt nguồn từ tên gọi tiếng Latinh nào?</p>
+            <button class="quiz-option" onclick="checkAnswer(false)">A. Sublimatum</button>
+            <button class="quiz-option" onclick="checkAnswer(true)">B. Stibium</button>
+            <button class="quiz-option" onclick="checkAnswer(false)">C. Silicium</button>
+            <div id="quiz-result"></div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Trang thông tin giáo dục về Nguyên tố Hóa học Antimony (Sb) &copy; 2026</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('atomCanvas');
+        const ctx = canvas.getContext('2d');
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+
+        // 5 lớp vỏ của Antimony (Z = 51): 2, 8, 18, 18, 5
+        const shells = [
+            { radius: 42, count: 2, speed: 0.028, color: '#38bdf8' },
+            { radius: 76, count: 8, speed: -0.020, color: '#34d399' },
+            { radius: 112, count: 18, speed: 0.015, color: '#fbbf24' },
+            { radius: 150, count: 18, speed: -0.011, color: '#f87171' },
+            { radius: 188, count: 5, speed: 0.008, color: '#c084fc' }
+        ];
+
+        let angleOffset = 0;
+        let speedMultiplier = 1;
+        let isPaused = false;
+
+        function drawAtom() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Hạt nhân
+            const gradient = ctx.createRadialGradient(centerX - 4, centerY - 4, 2, centerX, centerY, 20);
+            gradient.addColorStop(0, '#ffedd5');
+            gradient.addColorStop(0.5, '#f97316');
+            gradient.addColorStop(1, '#9a3412');
+
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 18, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 12px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('51 Sb', centerX, centerY);
+
+            // Quỹ đạo và electron
+            shells.forEach((shell) => {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, shell.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+
+                for (let i = 0; i < shell.count; i++) {
+                    const angle = (i * 2 * Math.PI) / shell.count + angleOffset * shell.speed * 50;
+                    const x = centerX + shell.radius * Math.cos(angle);
+                    const y = centerY + shell.radius * Math.sin(angle);
+
+                    ctx.beginPath();
+                    ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+                    ctx.fillStyle = shell.color;
+                    ctx.shadowColor = shell.color;
+                    ctx.shadowBlur = 8;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            });
+
+            if (!isPaused) {
+                angleOffset += 0.016 * speedMultiplier;
+            }
+            requestAnimationFrame(drawAtom);
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+        }
+
+        function changeSpeed(mult) {
+            speedMultiplier = mult;
+            isPaused = false;
+        }
+
+        function checkAnswer(isCorrect) {
+            const resultDiv = document.getElementById('quiz-result');
+            if (isCorrect) {
+                resultDiv.style.color = '#16a34a';
+                resultDiv.textContent = '✅ Chính xác! Ký hiệu Sb xuất phát từ tên tiếng Latinh "Stibium".';
+            } else {
+                resultDiv.style.color = '#dc2626';
+                resultDiv.textContent = '❌ Chưa đúng rồi. Hãy thử lại nhé!';
+            }
+        }
+
+        drawAtom();
+    </script>
+
+</body>
+</html>
